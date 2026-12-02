@@ -503,13 +503,14 @@ body.dragging * {
         margin: 0 auto;
     }
 
+    /* gifs have 8px transparent padding on the sides so the glitter outline never clips; widths keep the same text scale */
     #projectsTitleMobile img:first-child {
-        width: 90%;
+        width: 93.8%;
     }
 
     #projectsTitleMobile img:last-child {
-        width: 31.8%;
-        margin-top: 4px;
+        width: 36%;
+        margin-top: 0;
     }
 }
 

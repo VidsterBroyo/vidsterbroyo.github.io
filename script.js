@@ -451,7 +451,7 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-12 col-lg-5" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/playstation/old_ps_console.png" alt="an old PlayStation console">
+          <img width="100%" src="assets/img/projects/playstation/old_ps_console.webp" alt="an old PlayStation console">
         </div>
       </div>
     `
