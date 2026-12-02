@@ -436,16 +436,24 @@ function changeBG() {
 // look i could turn this into a json file but im too lazy to turn all the ' into "
 const projects = [
   {
-    title: 'Backend SWE @ Playstation',
+    title: 'Backend SWE @ PlayStation',
     cover: 'assets/img/projects/playstation/cover.webp',
     location: 'playHasNoLimits:',
     liveSite: 'https://www.playstation.com/',
     tech: ['Java', 'Spring Boot', 'AWS', 'DynamoDB', 'SQL', 'Docker', 'Kubernetes'],
     html: `
-      <h2>Playstation</h2>
+      <h2>PlayStation</h2>
       <ul>
-        <li>Backend Software Engineer @ Playstation</li>
+        <li>Incoming <b>Backend Software Engineer</b> for Winter 2027</li>
+        <li>Excited to build new experiences for a global playerbase</li>
+        <li>Hope to take many work trips to Vice City</li>
       </ul>
+      <br>
+      <div class="row g-2">
+        <div class="col-12 col-lg-5" style="display:block; margin: auto;">
+          <img width="100%" src="assets/img/projects/playstation/old_ps_console.png" alt="an old PlayStation console">
+        </div>
+      </div>
     `
   },
   {
@@ -498,7 +506,7 @@ const projects = [
     `
   },
   {
-    title: 'BE @ Hack The North',
+    title: 'BE Lead @ Hack The North',
     cover: 'assets/img/projects/htn/htnCover.webp',
     location: 'dreamBigBuildBig:',
     liveSite: 'https://hackthenorth.com/',
@@ -533,43 +541,49 @@ const projects = [
     `
   },
   {
-    title: 'UWBlueprint',
+    title: 'Technical Lead @ UWBlueprint',
     cover: 'assets/img/projects/bp/blueprintTeam.webp',
     location: 'techForSocialGood:',
     liveSite: 'https://uwblueprint.org',
     github: 'https://github.com/uwblueprint/mississippi-farm-to-school-network',
-    tech: ['Svelte', 'Typescript', 'Prisma', 'Docker', 'GraphQL'],
+    tech: ['React', 'Typescript', 'PostgreSQL', 'Prisma', 'Docker', 'GraphQL'],
     html: `
       <h2>UWBlueprint</h2>
       <ul>
-        <li>I'm a developer on the <b>Mississippi Farm to School Network</b> team, where we're helping connect Mississippi schools with local food producers to <b>keep kids fed</b>.</li>
-        <li>We're currently developing a Svelte app to make it easier for farms & educators to connect</li>
-        <li>I've been personally responsible for the creation of an optimized PostgreSQL schema to support <b>180 farms and counting</b>, as well as CRUD services to allow admins to create site-wide announcements</li>    
+        <li><b>F27:</b> <b>Technical Lead</b> on the <b>Enroute2Success</b> team, where we're helping a youth-based non-profit scale to build lifelong skills in even more youth across the GTA</li>
+        <ul class="subList">
+          <li>Led the systems design, architected a <b>PERN stack</b>, and managed tickets, bugs, QA, and morale for our team of devs!</li>
+        </ul>
+        <li><b>W26, S26:</b> <b>Developer</b> on the <b>Mississippi Farm to School Network</b> team, where we helped connect Mississippi schools with local food producers to <b>keep kids fed</b>.</li>
       </ul>
       <br>
       <div class="row g-2">
-        <div class="col-md-8">
-          <img width="100%" src="assets/img/projects/bp/msfnTeam.webp" alt="our awesome UWaterloo blueprint team for mississippi school to food network. Photo courtesy of Vidu Widyalankara.">
-        </div>
-        <div class="col-md-4">
-          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/bp/ballPit.webp" alt="UWBlueprint team hanging out in a ball pit. Photo courtesy of Vidu Widyalankara.">
+        <div class="col-12 col-lg-8" style="display:block; margin: auto;">
+          <div style="display: flex; gap: 8px; align-items: stretch;">
+            <div style="flex: 1.805 1 0; min-width: 0;">
+              <img style="width: 100%; height: 100%; object-fit: cover;" src="assets/img/projects/bp/bp_bunnies.png" alt="UWBlueprint team as bunnies. Photo courtesy of Vidu Widyalankara.">
+            </div>
+            <div style="flex: 0.75 1 0; min-width: 0;">
+              <img style="width: 100%; height: 100%; object-fit: cover;" src="assets/img/projects/bp/ballPit.webp" alt="UWBlueprint team hanging out in a ball pit. Photo courtesy of Vidu Widyalankara.">
+            </div>
+          </div>
         </div>
       </div>
-      <p class="caption">App still in development, so for now enjoy these team photos</p>
+      <p class="caption">pics from socials !!</p>
     `
   },
   {
     title: 'Co-Lead SWE @ Minvest Finance',
     cover: 'assets/img/projects/mf/minvestStock.webp',
     location: 'minvestFinance:',
-    tech: ['React.js', 'Typescript', 'AWS', 'Docker', 'Flask', 'Auth0'],
+    tech: ['React', 'Typescript', 'AWS', 'Docker', 'Flask', 'Auth0'],
     html: `
       <h2>Minvest Finance</h2>
       <ul>
         <li>As a <b>Co-Lead Software Engineer</b>, I led a team focused on creating Minvest's <b>MinvestEd</b>, an online resource to teach Gen Z financial lessons</li>
         <li>I also led the team in creating <b>Simvest</b>, a paper-trading service to give Gen Z investors experience in investing without real money </li>
         <ul class="subList">
-          <li>Created using ReactJS, Flask, and Auth0's API</li>
+          <li>Created using React, Flask, and Auth0's API</li>
         </ul>
         <li>As a <b>Cloud Specialist</b>, I built Minvest's AWS environment from the ground up using Docker, EC2 servers, ECS, and ACM</li>
         <ul>
@@ -597,7 +611,7 @@ const projects = [
           <p class="caption">A MinvestEd article</p>
         </div>
         <div class="col-md-6">
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/quiz.webp" alt="a minvested quiz, created in React.js by Vidu Widyalankara">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/quiz.webp" alt="a minvested quiz, created in React by Vidu Widyalankara">
           <p class="caption">A MinvestEd quiz</p>
         </div>
         <div class="col-md-6">
@@ -893,13 +907,13 @@ const projects = [
     github: "https://github.com/VidsterBroyo/StudySync-HTN",
     badge: 'assets/img/projects/ssync/badge.webp',
     devpost: 'https://devpost.com/software/studying-with-hack-the-north',
-    tech: ['MongoDB', 'Express.js', 'ReactJS', 'Auth0', 'Flask'],
+    tech: ['MongoDB', 'Express.js', 'React', 'Auth0', 'Flask'],
     html: `
       <h2>StudySync - HTN '24</h2>
       <ul>
         <li>At <b>Hack The North 2024</b>, with school just recently starting, our team felt it best to build a tool to help us in our studies</li>
         <li>We all like to take collaborative notes, so we decided to build StudySync - <b>a platform to enhance our notetaking process</b></li>
-        <li>Built using <b>React.js</b>, StudySync allows you to create study groups for different classes, where your collaborators can publish notes for the group to see</li>
+        <li>Built using <b>React</b>, StudySync allows you to create study groups for different classes, where your collaborators can publish notes for the group to see</li>
         <li>Users can generate a <b>transcription</b> of a lecture with audio and get a quiz based on the content.</li>
         <li>A super cool feature, made possible by the <b>Symphonics API</b>, is the ability to transcribe a video of the user <b>mouthing their notes</b>. This is perfect for when you're too lazy to type your notes, but also can't make a voice note in the middle of class!</li>
         <li>StudySync was awarded the <b>Best Use of Auth0</b> award</li>

@@ -299,7 +299,8 @@ a,
 
 #subtitle {
     font-size: 18px;
-    font-family: 'windows95'
+    font-family: 'windows95';
+    margin-bottom: 4px;
 }
 
 #subtitle span {
@@ -310,6 +311,7 @@ a,
     color: #000000bb;
     font-size: 20px;
     font-family: 'windows95';
+    margin-top: 0px;
     margin-bottom: 10px;
 }
 
