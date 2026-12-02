@@ -565,6 +565,7 @@ body.dragging * {
     background-color: black;
     margin-right: 3px;
     padding: 3px;
+    white-space: nowrap; /* keep multi-word tags like "Spring Boot" on one line */
 
     font-family: 'Times New Roman', Times, serif;
     font-size: 14px;

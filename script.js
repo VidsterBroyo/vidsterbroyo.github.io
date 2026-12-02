@@ -207,7 +207,7 @@ function setup() {
                                         <div>
                                           <h2>${project.title}</h2>
                                           <p>
-                                          ${project.tech.map((name) => `<span>${name}</span>`).join("")}
+                                          ${project.tech.map((name) => `<span>${name}</span>`).join("<wbr>")}
                                           </p>
                                         </div>
                                       </div>
