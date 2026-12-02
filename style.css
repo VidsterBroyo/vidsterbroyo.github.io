@@ -330,18 +330,20 @@ a,
     margin-top: 18px;
 }
 
-#heroLinks a i {
-    font-size: 55px;
-    margin: 10px;
-    color: rgb(95, 0, 95);
+#heroLinks a img {
+    height: 64px;
+    width: auto;
+    margin: 10px 15px;
+    vertical-align: bottom;
+    image-rendering: pixelated;
 }
 
-#heroLinks a:hover i {
-    color: rgb(71, 0, 71);
+#heroLinks a#emailA img {
+    height: 74px;
 }
 
-#heroLinks a#resumeA i {
-    font-size: 50px;
+#heroLinks a:hover img {
+    filter: brightness(0.75);
 }
 
 
@@ -369,8 +371,14 @@ a,
 
 
 #star1,
-#star2:hover {
+#star2 {
     cursor: url("assets/img/cursors/whiteGrab.webp") 0 0, grab;
+}
+
+/* closed-fist cursor while a star is actively being dragged */
+body.dragging,
+body.dragging * {
+    cursor: url("assets/img/cursors/whiteGrabbing.svg") 0 0, grabbing !important;
 }
 
 /* star size adjustments for phone screen */

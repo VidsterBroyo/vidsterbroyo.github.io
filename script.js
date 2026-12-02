@@ -120,6 +120,7 @@ function dragMouseDown(e) {
   e.preventDefault();
 
   currentElement = this
+  document.body.classList.add("dragging")
 
   // get the mouse cursor position at startup:
   pos3 = e.clientX;
@@ -153,6 +154,7 @@ function elementDrag(e) {
 
 function closeDragElement() {
   // stop moving when mouse button is released:
+  document.body.classList.remove("dragging")
   document.onmouseup = null;
   document.onmousemove = null;
 }
@@ -162,7 +164,7 @@ function closeDragElement() {
 function setup() {
 
   // dial up animation
-  let dialUpInterval = 850; //850
+  let dialUpInterval = 50; //850
 
   setTimeout(() => {
     document.getElementById("dialUpGif").src = "assets/img/dialUpGif/frame2.png"
