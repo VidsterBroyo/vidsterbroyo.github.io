@@ -307,9 +307,10 @@ a,
 }
 
 #desc {
+    color: #000000bb;
     font-size: 20px;
     font-family: 'windows95';
-    margin-bottom: 0;
+    margin-bottom: 10px;
 }
 
 #tagline {
@@ -344,6 +345,26 @@ a,
 
 #heroLinks a:hover img {
     filter: brightness(0.75);
+}
+
+/* slightly smaller hero text + icons on phones */
+@media screen and (max-width: 650px) {
+    #desc {
+        font-size: 17px;
+    }
+
+    #tagline {
+        font-size: 19px;
+    }
+
+    #heroLinks a img {
+        height: 52px;
+        margin: 8px 10px;
+    }
+
+    #heroLinks a#emailA img {
+        height: 60px;
+    }
 }
 
 
@@ -451,6 +472,36 @@ body.dragging * {
 @media screen and (max-width: 820px) {
     #projectsTitle {
         width: 90%;
+    }
+}
+
+#projectsTitleMobile {
+    display: none;
+}
+
+/* two-line title on phones so it can be larger; both lines share one scale */
+@media screen and (max-width: 650px) {
+    #projectsTitle {
+        display: none;
+    }
+
+    #projectsTitleMobile {
+        display: block;
+        text-align: center;
+    }
+
+    #projectsTitleMobile img {
+        display: block;
+        margin: 0 auto;
+    }
+
+    #projectsTitleMobile img:first-child {
+        width: 90%;
+    }
+
+    #projectsTitleMobile img:last-child {
+        width: 31.8%;
+        margin-top: 4px;
     }
 }
 

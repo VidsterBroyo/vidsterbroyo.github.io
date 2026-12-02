@@ -434,8 +434,21 @@ function changeBG() {
 // look i could turn this into a json file but im too lazy to turn all the ' into "
 const projects = [
   {
+    title: 'Backend SWE @ Playstation',
+    cover: 'assets/img/projects/playstation/cover.webp',
+    location: 'playHasNoLimits:',
+    liveSite: 'https://www.playstation.com/',
+    tech: [],
+    html: `
+      <h2>Playstation</h2>
+      <ul>
+        <li>Backend Software Engineer @ Playstation</li>
+      </ul>
+    `
+  },
+  {
     title: 'SWE @ Toronto Stock Exchange',
-    cover: 'assets/img/projects/tmx/tmx_cover.jpg',
+    cover: 'assets/img/projects/tmx/tmx_cover.webp',
     location: 'TheFutureIsYoursToSee:',
     liveSite: 'https://www.tmx.com/',
     tech: ['Python', 'SQL', 'C++', 'Bash', 'Kubernetes'],
@@ -458,7 +471,7 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/tmx/tmxInterns.jpg" alt="TMX summer interns. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/tmx/tmxInterns.webp" alt="TMX summer interns. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">the TSX S26 interns!</p>
         </div>
       </div>
@@ -469,14 +482,14 @@ const projects = [
           <p class="caption">TSX at a Jays game (we won btw)</p>
         </div>
         <div class="col-md-6 col-lg-4">
-          <img src="assets/img/projects/tmx/tmxGames.jpg" alt="TMX interns playing games together. Photo courtesy of Vidu Widyalankara.">
+          <img src="assets/img/projects/tmx/tmxGames.webp" alt="TMX interns playing games together. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">me vs. my friend in street fighter games in the lunch room (i won btw)</p>
         </div>
       </div>
 
       <div class="row g-2">
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/tmx/closingMarket.jpg" alt="TMX summer interns closing the market. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/tmx/closingMarket.webp" alt="TMX summer interns closing the market. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">the interns closing the market!</p>
         </div>
       </div>
@@ -484,7 +497,7 @@ const projects = [
   },
   {
     title: 'BE @ Hack The North',
-    cover: 'assets/img/projects/htn/htnCover.png',
+    cover: 'assets/img/projects/htn/htnCover.webp',
     location: 'dreamBigBuildBig:',
     liveSite: 'https://hackthenorth.com/',
     tech: ['Node.js', 'Typescript', 'Prisma', 'Docker', 'Kubernetes', 'GitHub Actions'],
@@ -511,7 +524,7 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/htn/htnBeach.jpg" alt="Hack The North team at the beach. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/htn/htnBeach.webp" alt="Hack The North team at the beach. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">the HTN team @ Wasaga Beach!</p>
         </div>
       </div>
@@ -519,7 +532,7 @@ const projects = [
   },
   {
     title: 'UWBlueprint',
-    cover: 'assets/img/projects/bp/blueprintTeam.png',
+    cover: 'assets/img/projects/bp/blueprintTeam.webp',
     location: 'techForSocialGood:',
     liveSite: 'https://uwblueprint.org',
     github: 'https://github.com/uwblueprint/mississippi-farm-to-school-network',
@@ -534,10 +547,10 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-md-8">
-          <img width="100%" src="assets/img/projects/bp/msfnTeam.jpg" alt="our awesome UWaterloo blueprint team for mississippi school to food network. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/bp/msfnTeam.webp" alt="our awesome UWaterloo blueprint team for mississippi school to food network. Photo courtesy of Vidu Widyalankara.">
         </div>
         <div class="col-md-4">
-          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/bp/ballPit.jpg" alt="UWBlueprint team hanging out in a ball pit. Photo courtesy of Vidu Widyalankara.">
+          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/bp/ballPit.webp" alt="UWBlueprint team hanging out in a ball pit. Photo courtesy of Vidu Widyalankara.">
         </div>
       </div>
       <p class="caption">App still in development, so for now enjoy these team photos</p>
@@ -545,7 +558,7 @@ const projects = [
   },
   {
     title: 'Co-Lead SWE @ Minvest Finance',
-    cover: 'assets/img/projects/mf/minvestStock.png',
+    cover: 'assets/img/projects/mf/minvestStock.webp',
     location: 'minvestFinance:',
     tech: ['React.js', 'Typescript', 'AWS', 'Docker', 'Flask', 'Auth0'],
     html: `
@@ -566,27 +579,27 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-md-6">
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;"  src="assets/img/projects/mf/minvestHome.png" alt="home page of minvest finance">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;"  src="assets/img/projects/mf/minvestHome.webp" alt="home page of minvest finance">
           <p class="caption">Home page</p>
         </div>
         <div class="col-md-6">
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/minvestStock.png" alt="a stock page on minvest finance">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/minvestStock.webp" alt="a stock page on minvest finance">
           <p class="caption">A stock's page</p>
         </div>
         <div class="col-md-6"> 
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/minvested.png" alt="minvestEd page, which Vidu Widyalankara led the creation of">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/minvested.webp" alt="minvestEd page, which Vidu Widyalankara led the creation of">
           <p class="caption">MinvestEd</p>
         </div>
         <div class="col-md-6">
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/article.png" alt="a minvested article">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/article.webp" alt="a minvested article">
           <p class="caption">A MinvestEd article</p>
         </div>
         <div class="col-md-6">
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/quiz.png" alt="a minvested quiz, created in React.js by Vidu Widyalankara">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/quiz.webp" alt="a minvested quiz, created in React.js by Vidu Widyalankara">
           <p class="caption">A MinvestEd quiz</p>
         </div>
         <div class="col-md-6">
-          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/simvest.png" alt="the simvest page of minvest finance, spearheaded by Vidu Widyalankara">
+          <img style="height: calc(100% - 40px); width: 100%; object-fit: cover;" src="assets/img/projects/mf/simvest.webp" alt="the simvest page of minvest finance, spearheaded by Vidu Widyalankara">
           <p class="caption">Simvest</p>
         </div>
       </div>
@@ -594,7 +607,7 @@ const projects = [
   },
   {
     title: 'President @ Tech Under Twenty',
-    cover: 'assets/img/projects/tu20/cover.jpg',
+    cover: 'assets/img/projects/tu20/cover.webp',
     location: 'tu20:',
     liveSite: 'https://techundertwenty.com/',
     tech: ['Node.js', 'Express.js', 'AWS'],
@@ -619,45 +632,45 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/celebration.jpg" alt="a team celebrating their win at TU20 Cup">
+          <img width="100%" src="assets/img/projects/tu20/celebration.webp" alt="a team celebrating their win at TU20 Cup">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/convo.jpg" alt="some guys having a conversation at TU20 Cup">
+          <img width="100%" src="assets/img/projects/tu20/convo.webp" alt="some guys having a conversation at TU20 Cup">
         </div>
         <div class="col-md-6"> 
-          <img width="100%" src="assets/img/projects/tu20/aur.JPG" alt="guy showing group of other guys something on a laptop">
+          <img width="100%" src="assets/img/projects/tu20/aur.webp" alt="guy showing group of other guys something on a laptop">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/interview.jpg" alt="guy being interviewed by woman for a job">
+          <img width="100%" src="assets/img/projects/tu20/interview.webp" alt="guy being interviewed by woman for a job">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/guys.jpg" alt="guys sitting down at a circular table">
+          <img width="100%" src="assets/img/projects/tu20/guys.webp" alt="guys sitting down at a circular table">
         </div>
         <div class="col-md-6">
-          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/tu20/group.jpg" alt="a winning group taking a pic at TU20 Cup">
+          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/tu20/group.webp" alt="a winning group taking a pic at TU20 Cup">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/rubrics.png" alt="rubrics page of Cup judging platform, created by Vidu Widyalankara">
+          <img width="100%" src="assets/img/projects/tu20/rubrics.webp" alt="rubrics page of Cup judging platform, created by Vidu Widyalankara">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/stats.png" alt="statistics page of Cup judging platform, created by Vidu Widyalankara">
+          <img width="100%" src="assets/img/projects/tu20/stats.webp" alt="statistics page of Cup judging platform, created by Vidu Widyalankara">
         </div>
       </div>
       <br>
       <div class="row">
         <div class="col-12 col-lg-7" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/tu20/cupGroup.jpg" alt="big group standing together at TU20 Cup">
+          <img width="100%" src="assets/img/projects/tu20/cupGroup.webp" alt="big group standing together at TU20 Cup">
         </div>
       </div>
     `
   },
   {
     title: 'DiscoDig',
-    cover: 'assets/img/projects/discodig/stats4.png',
+    cover: 'assets/img/projects/discodig/stats4.webp',
     location: 'discodig:',
     liveSite: 'https://chromewebstore.google.com/detail/discodig/jdmfjjgfcajnfgibhmbacgfiiikbddoc',
     tech: ['TS', 'ESBuild', 'plotly.js', 'Chrome Extensions'],
-    badge: 'assets/img/projects/discodig/badgeDiscoDig.png',
+    badge: 'assets/img/projects/discodig/badgeDiscoDig.webp',
     html: `
       <h2>DiscoDig</h2>
       <ul>
@@ -690,19 +703,19 @@ const projects = [
 
       <div class="row g-2">
         <div class="col-md-6"> 
-          <img width="100%" src="assets/img/projects/discodig/splash.png" alt="splash page of discodig, a chrome extension made by Vidu Widyalankara">
+          <img width="100%" src="assets/img/projects/discodig/splash.webp" alt="splash page of discodig, a chrome extension made by Vidu Widyalankara">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/discodig/stats1.png" alt="a pie chart showing message distribution in a Discord chat and a word cloud. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/discodig/stats1.webp" alt="a pie chart showing message distribution in a Discord chat and a word cloud. Photo courtesy of Vidu Widyalankara.">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/discodig/stats2.png" alt="a user panel showing the user's top 10 words and other statistics. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/discodig/stats2.webp" alt="a user panel showing the user's top 10 words and other statistics. Photo courtesy of Vidu Widyalankara.">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/discodig/stats3.png" alt="a time graph of number of messages sent per day & and a time of day graph of messages sent per time of day. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/discodig/stats3.webp" alt="a time graph of number of messages sent per day & and a time of day graph of messages sent per time of day. Photo courtesy of Vidu Widyalankara.">
         </div>
          <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/discodig/stats4.png" alt="a gif gallery showing the most used gifs in a Discord chat">
+          <img width="100%" src="assets/img/projects/discodig/stats4.webp" alt="a gif gallery showing the most used gifs in a Discord chat">
         </div>
       </div>
 
@@ -711,7 +724,7 @@ const projects = [
   },
   {
     title: 'Investigating PPO & SAC Algorithms for RL in Unity',
-    cover: 'assets/img/projects/pposac/cover.png',
+    cover: 'assets/img/projects/pposac/cover.webp',
     location: 'iLoveSuikaGame:',
     liveSite: 'https://docs.google.com/document/d/e/2PACX-1vTNPVxiDZ0eqbbwmNluJvt3BvW7hxJBSEo8EwJ_eK5JMvnrmg79EnchnCqgMMeWBtg6qw7cV-HNKejS/pub',
     tech: ['Unity', 'ML-Agents', 'TensorBoard', 'C#'],
@@ -730,12 +743,12 @@ const projects = [
       <br>
       <div class="row">
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/pposac/suikaTraining.png" alt="a picture of 8 Unity-made suika games running concurrently, played by the model">
+          <img width="100%" src="assets/img/projects/pposac/suikaTraining.webp" alt="a picture of 8 Unity-made suika games running concurrently, played by the model">
           <p class="caption">the PPO model training</p>
         </div>
         <div class="w-100"></div>
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/pposac/graph1.png" alt="a graph of steps vs rewards for both the PPO + SAC model">
+          <img width="100%" src="assets/img/projects/pposac/graph1.webp" alt="a graph of steps vs rewards for both the PPO + SAC model">
           <p class="caption">"rewards" = points scored, "steps" = # of decisions made</p>
         </div>
       </div>
@@ -743,7 +756,7 @@ const projects = [
   },
   {
     title: 'SWE @ OntarioSLCA',
-    cover: 'assets/img/projects/slca/2goats.jpg',
+    cover: 'assets/img/projects/slca/2goats.webp',
     location: 'ontarioslca:',
     liveSite: 'https://haltonchess.github.io/',
     github: 'https://github.com/HaltonChess/haltonchess.github.io',
@@ -759,22 +772,22 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-md-6"> 
-          <img width="100%" src="assets/img/projects/slca/websiteHead.png" alt="Vidu Widyalankara's student led chess association website header">
+          <img width="100%" src="assets/img/projects/slca/websiteHead.webp" alt="Vidu Widyalankara's student led chess association website header">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/slca/websiteAbout.png" alt="about page of Vidu Widyalankara's student led chess association website">
+          <img width="100%" src="assets/img/projects/slca/websiteAbout.webp" alt="about page of Vidu Widyalankara's student led chess association website">
         </div>
         <div class="col-md-6">
-          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/slca/pawnAdd.png" alt="picture of adding players to PAWn algorithm">
+          <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/slca/pawnAdd.webp" alt="picture of adding players to PAWn algorithm">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/slca/pawnPairings.png" alt="picture of PAWn algorithm-generated pairings">
+          <img width="100%" src="assets/img/projects/slca/pawnPairings.webp" alt="picture of PAWn algorithm-generated pairings">
         </div>
       </div>
       
       <div class="row">
         <div class="col-12 col-lg-6" style="display:block; margin: auto; margin-top: 10px">
-          <img width="100%" src="assets/img/projects/slca/leaderboard.png" alt="picture of SLCA leaderboard on Vidu Widyalankara's SLCA website">
+          <img width="100%" src="assets/img/projects/slca/leaderboard.webp" alt="picture of SLCA leaderboard on Vidu Widyalankara's SLCA website">
         </div>
       </div>
 
@@ -782,11 +795,11 @@ const projects = [
   },
   {
     title: 'vibesB2B - HackGT \'25',
-    cover: 'assets/img/projects/hackgt/cover.png',
+    cover: 'assets/img/projects/hackgt/cover.webp',
     location: 'hackGTWin:',
     liveSite: 'https://vibesb2b.vercel.app/',
     devpost: 'https://devpost.com/software/vibesb2b',
-    badge: 'assets/img/projects/hackgt/badge.png',
+    badge: 'assets/img/projects/hackgt/badge.webp',
     tech: ['Flask', 'Recall.ai', 'ngrok', 'Webhooks'],
     html: `
       <h2>vibesB2B - HackGT '25</h2>
@@ -810,19 +823,19 @@ const projects = [
 
       <div class="row g-5">
         <div class="col-md-12 col-lg-8" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/hackgt/techStack.png" alt="our awesome tech stack. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/hackgt/techStack.webp" alt="our awesome tech stack. Photo courtesy of Vidu Widyalankara.">
           <br><br>
         </div>
         
         <div class="col-md-12 col-lg-8" style="display:block; margin: auto;">
-          <img style="width: 100%; object-fit: contain;" src="assets/img/projects/hackgt/slackMsg.png" alt="A slack message with feedback sent by vibesB2B. Photo courtesy of Vidu Widyalankara.">
+          <img style="width: 100%; object-fit: contain;" src="assets/img/projects/hackgt/slackMsg.webp" alt="A slack message with feedback sent by vibesB2B. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">A Slack message with feedback sent by vibesB2B</p>
         </div>
       </div>
 
       <div class="row">
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
-                    <img width="100%" src="assets/img/projects/hackgt/teamPic.jpg" alt="The team posted up with the new PS5s. Photo courtesy of Vidu Widyalankara.">
+                    <img width="100%" src="assets/img/projects/hackgt/teamPic.webp" alt="The team posted up with the new PS5s. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">The team posted up with the new PS5s</p>
         </div>
       </div>
@@ -830,7 +843,7 @@ const projects = [
   },
   {
     title: 'SummIT',
-    cover: 'assets/img/projects/ss/newsPostSummIT.jpg',
+    cover: 'assets/img/projects/ss/newsPostSummIT.webp',
     location: 'summit:',
     github: 'https://github.com/VidsterBroyo/SummIT',
     tech: ['Flask', 'BeautifulSoup4', 'Web Scraping', 'AWS'],
@@ -861,10 +874,10 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/ss/demo.png" alt="a side-by-side comparison of home page of a news site accessed with and without summit. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/ss/demo.webp" alt="a side-by-side comparison of home page of a news site accessed with and without summit. Photo courtesy of Vidu Widyalankara.">
         </div>
         <div class="col-md-6"> 
-          <img width="100%" src="assets/img/projects/ss/articlePostSummIT.jpg" alt="an article accessed through summit, with images & videos stripped">
+          <img width="100%" src="assets/img/projects/ss/articlePostSummIT.webp" alt="an article accessed through summit, with images & videos stripped">
           <p class="caption">News article accessed through SummIT</p>
         </div>
       </div>
@@ -873,10 +886,10 @@ const projects = [
   },
   {
     title: 'StudySync - HTN \'24',
-    cover: 'assets/img/projects/ssync/cover.jpg',
+    cover: 'assets/img/projects/ssync/cover.webp',
     location: 'hackTheNorthWin:',
     github: "https://github.com/VidsterBroyo/StudySync-HTN",
-    badge: 'assets/img/projects/ssync/badge.png',
+    badge: 'assets/img/projects/ssync/badge.webp',
     devpost: 'https://devpost.com/software/studying-with-hack-the-north',
     tech: ['MongoDB', 'Express.js', 'ReactJS', 'Auth0', 'Flask'],
     html: `
@@ -892,23 +905,23 @@ const projects = [
     <br>
       <div class="row g-2">
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/ssync/homeHome.png" alt="home page of studysync, showing study groups user is a part of">
+          <img width="100%" src="assets/img/projects/ssync/homeHome.webp" alt="home page of studysync, showing study groups user is a part of">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/ssync/home.png" alt="AI lecture summarizer">
+          <img width="100%" src="assets/img/projects/ssync/home.webp" alt="AI lecture summarizer">
         </div>
         <div class="col-md-6"> 
-          <img width="100%" src="assets/img/projects/ssync/upload.png" alt="page to upload audio or video lecture to get transcription of">
+          <img width="100%" src="assets/img/projects/ssync/upload.webp" alt="page to upload audio or video lecture to get transcription of">
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/ssync/quiz.png" alt="AI-generated quiz based on notes - Vidu Widyalankara made the UI!">
+          <img width="100%" src="assets/img/projects/ssync/quiz.webp" alt="AI-generated quiz based on notes - Vidu Widyalankara made the UI!">
         </div>
       </div>
     `
   },
   {
     title: 'Twitter Sentiment Detection',
-    cover: 'assets/img/projects/twitter/oldTwitter.png',
+    cover: 'assets/img/projects/twitter/oldTwitter.webp',
     location: 'twitterFeelsDetector:',
     liveSite: 'https://www.kaggle.com/code/viduwidyalankara/twitter-sentiment-detection-vidu-widyalankara/notebook',
     tech: ['Pandas', 'Matplotlib', 'numpy', 'scikit-learn', 'Random Forest', 'XGBoost'],
@@ -926,15 +939,15 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-12 col-lg-7" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/twitter/happyWords.png" alt="wordcloud of 800,000 happy tweets. words like know, lol, thank, like, love.">
+          <img width="100%" src="assets/img/projects/twitter/happyWords.webp" alt="wordcloud of 800,000 happy tweets. words like know, lol, thank, like, love.">
           <p class="caption">wordcloud of 800,000 happy tweets</p>
         </div>
         <div class="col-12 col-lg-7" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/twitter/sadWords.png" alt="wordcloud of 800,000 sad tweets. words like want, work, wish today, miss.">
+          <img width="100%" src="assets/img/projects/twitter/sadWords.webp" alt="wordcloud of 800,000 sad tweets. words like want, work, wish today, miss.">
           <p class="caption">wordcloud of 800,000 sad tweets</p>
         </div>
         <div class="col-12 col-lg-7" style="display:block; margin: auto;">
-          <img width="100%" src="assets/img/projects/twitter/confusionMatrix.png" alt="confusion matrix.  it's pretty good with some false positives. Photo courtesy of Vidu Widyalankara.">
+          <img width="100%" src="assets/img/projects/twitter/confusionMatrix.webp" alt="confusion matrix.  it's pretty good with some false positives. Photo courtesy of Vidu Widyalankara.">
           <p class="caption">confusion matrix of model with highest accuracy<br>(0 = sad, 1 = happy)</p>
         </div>
       </div>
@@ -942,7 +955,7 @@ const projects = [
   },
   {
     title: 'Top 100 Minecraft Speedrun*',
-    cover: 'assets/img/projects/mc/cover.jpg',
+    cover: 'assets/img/projects/mc/cover.webp',
     location: 'proGamer:',
     liveSite: 'https://youtu.be/vlZ9YsXv1dc',
     tech: ['pro gamer skills'],
@@ -963,19 +976,19 @@ const projects = [
       <br>
       <div class="row g-2">
         <div class="col-md-6"> 
-          <img width="100%" src="assets/img/projects/mc/ripGolem.png" alt="rip golem thank u for ur sacrifice">
+          <img width="100%" src="assets/img/projects/mc/ripGolem.webp" alt="rip golem thank u for ur sacrifice">
           <p class="caption">rip golem thank u for ur sacrifice</p>
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/mc/portal.png" alt="Vidu Widyalankara building nether portal">
+          <img width="100%" src="assets/img/projects/mc/portal.webp" alt="Vidu Widyalankara building nether portal">
           <p class="caption">we need to go deeper</p>
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/mc/death.png" alt="Vidu Widyalankara almost throwing the run">
+          <img width="100%" src="assets/img/projects/mc/death.webp" alt="Vidu Widyalankara almost throwing the run">
           <p class="caption">when i almost lost all the blaze rods in lava</p>
         </div>
         <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/mc/win.png" alt="Vidu Widyalankara killing the dragon">
+          <img width="100%" src="assets/img/projects/mc/win.webp" alt="Vidu Widyalankara killing the dragon">
           <p class="caption">W</p>
         </div>
       </div>
