@@ -563,7 +563,7 @@ const projects = [
     cover: 'assets/img/projects/bp/blueprintTeam.webp',
     location: 'techForSocialGood:',
     liveSite: 'https://uwblueprint.org',
-    github: 'https://github.com/uwblueprint/mississippi-farm-to-school-network',
+    github: 'https://github.com/uwblueprint/enroute2success',
     tech: ['React', 'Typescript', 'PostgreSQL', 'Prisma', 'Docker', 'GraphQL'],
     html: `
       <h2>UWBlueprint</h2>
