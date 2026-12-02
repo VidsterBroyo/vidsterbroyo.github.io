@@ -151,6 +151,7 @@ a,
 #marqueeContainer {
     width: 100%;
     height: 4vh;
+    height: 4svh;
     margin: 0px;
     padding: 0px;
     border-bottom: solid 3px black;
@@ -182,8 +183,9 @@ a,
     padding: 10px;
     background-color: #d585d1;
     text-align: center;
-    /* min-height so short screens can grow; plain vh on purpose so the panel extends behind the phone's bottom bar */
+    /* min-height so short screens can grow; svh = visible height on phones with the address bar showing */
     min-height: 96vh;
+    min-height: 96svh;
     /* positioned so the stars' top/left % are measured against the hero, not the viewport */
     position: relative;
     border-bottom: solid 3px black;
