@@ -186,6 +186,8 @@ a,
     /* min-height so short screens can grow; svh = visible height on phones with the address bar showing */
     min-height: 96vh;
     min-height: 96svh;
+    /* positioned so the stars' top/left % are measured against the hero, not the viewport */
+    position: relative;
     border-bottom: solid 3px black;
     display: flex;
     align-items: center;
@@ -378,7 +380,8 @@ a,
     margin: auto;
     position: absolute;
     left: 10px;
-    top: 5vh;
+    /* was 5vh from the page top; the hero starts below the marquee (4vh + 3px border), so offset to keep the same spot */
+    top: max(0px, calc(1vh - 3px));
     animation: starShake 4s infinite;
 }
 
