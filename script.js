@@ -164,7 +164,9 @@ function closeDragElement() {
 function setup() {
 
   // dial up animation
-  let dialUpInterval = 850; //850
+  // fast dial-up when running locally (localhost or opened as a file), full speed on the live site
+  const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  let dialUpInterval = isLocal ? 50 : 850;
 
   setTimeout(() => {
     document.getElementById("dialUpGif").src = "assets/img/dialUpGif/frame2.png"
@@ -438,7 +440,7 @@ const projects = [
     cover: 'assets/img/projects/playstation/cover.webp',
     location: 'playHasNoLimits:',
     liveSite: 'https://www.playstation.com/',
-    tech: [],
+    tech: ['Java', 'Spring Boot', 'AWS', 'DynamoDB', 'SQL', 'Docker', 'Kubernetes'],
     html: `
       <h2>Playstation</h2>
       <ul>
