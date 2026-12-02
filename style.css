@@ -320,6 +320,34 @@ a,
     margin-bottom: 10px;
 }
 
+/* headline items wrap as whole units; a flex gap (not margins) means no extra space at the line edges.
+   1.5em matches the old "&nbsp;&nbsp; | &nbsp;&nbsp;" spacing in this font */
+#desc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 1.5em;
+}
+
+/* each item stays on one line unless it's wider than the whole container */
+#desc .descItem {
+    position: relative;
+}
+
+/* | separator sits in the gap before each item; it's absolutely positioned so hiding it never changes layout */
+#desc .descItem::before {
+    content: "|";
+    position: absolute;
+    left: -0.75em;
+    transform: translateX(-50%); /* centers the | in the gap between items */
+}
+
+/* JS adds .lineStart to the first item on each line so no | ever leads or trails a line */
+#desc .descItem:first-child::before,
+#desc .descItem.lineStart::before {
+    display: none;
+}
+
 #tagline {
     font-size: 23px;
     font-family: 'windows95';

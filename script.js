@@ -161,6 +161,24 @@ function closeDragElement() {
 
 
 
+// hero headline: hide the | on whichever item starts a line, so a | never leads or trails a line
+function updateDescSeparators() {
+  const items = document.querySelectorAll("#desc .descItem")
+  let prevTop = null
+  items.forEach((item) => {
+    const top = Math.round(item.getBoundingClientRect().top)
+    item.classList.toggle("lineStart", prevTop === null || Math.abs(top - prevTop) > 2)
+    prevTop = top
+  })
+}
+
+const descEl = document.getElementById("desc")
+// ResizeObserver also fires when #content goes from display:none to visible after the dial-up intro
+new ResizeObserver(updateDescSeparators).observe(descEl)
+document.fonts.ready.then(updateDescSeparators)
+
+
+
 function setup() {
 
   // dial up animation
@@ -664,12 +682,6 @@ const projects = [
         </div>
         <div class="col-md-6">
           <img style="height: 100%; width: 100%; object-fit: cover;" src="assets/img/projects/tu20/group.webp" alt="a winning group taking a pic at TU20 Cup">
-        </div>
-        <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/rubrics.webp" alt="rubrics page of Cup judging platform, created by Vidu Widyalankara">
-        </div>
-        <div class="col-md-6">
-          <img width="100%" src="assets/img/projects/tu20/stats.webp" alt="statistics page of Cup judging platform, created by Vidu Widyalankara">
         </div>
       </div>
       <br>
