@@ -170,8 +170,11 @@ a,
     animation: marqueeScroll 25s linear infinite;
 }
 
-#marqueeContainer:hover #marqueeTrack {
-    animation-play-state: paused;
+/* only on devices with a real hover; on touch, a tap leaves :hover stuck and would freeze the marquee */
+@media (hover: hover) {
+    #marqueeContainer:hover #marqueeTrack {
+        animation-play-state: paused;
+    }
 }
 
 .marqueeText {
@@ -189,11 +192,6 @@ a,
 @keyframes marqueeScroll {
     to { transform: translateX(-50%); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    #marqueeTrack { animation: none; }
-}
-
 
 #heroHeader {
     width: 100%;
