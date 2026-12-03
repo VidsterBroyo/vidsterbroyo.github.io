@@ -1,8 +1,6 @@
 console.log("%cboo!", "color: lime; font-size: 20px; background: black; padding: 4px; border: 1px solid lime;");
 
 // DOM handles
-const marquee1 = document.getElementById("marquee")
-const marquee2 = document.getElementById("followupMarquee")
 
 const sparkle = document.getElementById("sparkle");
 
@@ -24,7 +22,6 @@ const devpostBtn = document.getElementById("devpostBtn")
 document.getElementById("star1").addEventListener("mousedown", dragMouseDown);
 document.getElementById("star2").addEventListener("mousedown", dragMouseDown);
 
-let scroll = true
 let animationPlaying = false;
 
 let currentProjectIndex = 0;
@@ -85,29 +82,9 @@ function triggerAnimation() {
 }
 
 
-function pauseScroll() {
-  scroll = false
-}
-
-function resumeScroll() {
-  scroll = true;
-}
 
 
 
-function move() {
-  if (scroll) {
-    marquee1.style.left = (marquee1.offsetLeft - 4) + "px"
-    marquee2.style.left = (marquee2.offsetLeft - 4) + "px"
-
-    if (marquee1.offsetLeft < -(marquee1.offsetWidth)) {
-      marquee1.style.left = (marquee2.offsetLeft + marquee2.offsetWidth) + "px"
-    }
-    if (marquee2.offsetLeft < -(marquee2.offsetWidth)) {
-      marquee2.style.left = (marquee1.offsetLeft + marquee1.offsetWidth) + "px"
-    }
-  }
-}
 
 
 
@@ -207,9 +184,6 @@ function setup() {
     document.getElementById("content").style.display = "block"
     document.body.style.backgroundImage = "url('assets/img/bgs/cobblestone.png')"
     document.body.style.cursor = "url('./assets/img/cursors/whiteCursor.svg') 0 0, auto"
-    marquee2.style.left = marquee1.offsetWidth + marquee1.offsetLeft + 200 + "px"
-
-    setInterval(move, 30)
     setupSpeechBubble()
   }, dialUpInterval * 5)
 

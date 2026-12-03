@@ -152,29 +152,46 @@ a,
     width: 100%;
     height: 4vh;
     height: 4svh;
-    margin: 0px;
-    padding: 0px;
+    min-height: 30px; /* never clip the 20px text on short/mobile screens */
+    margin: 0;
+    padding: 0;
     border-bottom: solid 3px black;
     display: flex;
+    align-items: center; /* vertical centering */
     position: relative;
     overflow: hidden;
     background-color: rgba(0, 0, 0, 0.5);
 }
 
-#marquee {
-    position: absolute;
-    font-size: 20px;
-    left: 90vw;
-    color: white;
-    font-family: "comicSans";
+/* two identical copies side by side; sliding by -50% loops seamlessly */
+#marqueeTrack {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 25s linear infinite;
 }
 
+#marqueeContainer:hover #marqueeTrack {
+    animation-play-state: paused;
+}
 
-#followupMarquee {
-    position: absolute;
+.marqueeText {
+    margin: 0; /* bootstrap gives <pre> a bottom margin, which pushed the text off-center */
     font-size: 20px;
+    line-height: 1;
     color: white;
     font-family: "comicSans";
+    white-space: pre;
+    position: relative;
+    top: 2px; /* nudge down 2px from true vertical center */
+    overflow: visible; /* bootstrap sets pre { overflow: auto }, which gave the wide text its own (styled) scrollbar button */
+}
+
+@keyframes marqueeScroll {
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #marqueeTrack { animation: none; }
 }
 
 
