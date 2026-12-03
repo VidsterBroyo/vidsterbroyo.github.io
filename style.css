@@ -183,14 +183,23 @@ a,
     line-height: 1;
     color: white;
     font-family: "comicSans";
+    display: flex;
     white-space: pre;
-    position: relative;
-    top: 2px; /* nudge down 2px from true vertical center */
+    transform: translateY(2px); /* nudge down 2px from true vertical center (transform keeps it out of layout) */
     overflow: visible; /* bootstrap sets pre { overflow: auto }, which gave the wide text its own (styled) scrollbar button */
 }
 
+/* each phrase is its own small GPU layer: iOS WebKit drops text from one huge (~4000px) animated layer */
+.phrase {
+    flex: none;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
 @keyframes marqueeScroll {
-    to { transform: translateX(-50%); }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
 }
 
 #heroHeader {
