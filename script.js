@@ -542,7 +542,7 @@ const projects = [
     html: `
       <h2>UWBlueprint</h2>
       <ul>
-        <li><b>F27:</b> <b>Technical Lead</b> on the <b>Enroute2Success</b> team, where we're helping a youth-based non-profit scale to build lifelong skills in even more youth across the GTA</li>
+        <li><b>F26:</b> <b>Technical Lead</b> on the <b>Enroute2Success</b> team, where we're helping a youth-based non-profit scale to build lifelong skills in even more youth across the GTA</li>
         <ul class="subList">
           <li>Led the systems design, architected a <b>PERN stack</b>, and managed tickets, bugs, QA, and morale for our team of devs!</li>
         </ul>
