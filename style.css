@@ -388,10 +388,18 @@ a,
     margin-top: 18px;
 }
 
+/* the link itself wraps the icon (inline-block) so its focus outline is a clean rectangle;
+   the spacing lives on the link, not the image */
+#heroLinks a {
+    display: inline-block;
+    margin: 10px 15px;
+    vertical-align: bottom;
+    line-height: 0;
+}
+
 #heroLinks a img {
     height: 64px;
     width: auto;
-    margin: 10px 15px;
     vertical-align: bottom;
     image-rendering: pixelated;
 }
@@ -414,9 +422,12 @@ a,
         font-size: 19px;
     }
 
+    #heroLinks a {
+        margin: 8px 10px;
+    }
+
     #heroLinks a img {
         height: 52px;
-        margin: 8px 10px;
     }
 
     #heroLinks a#emailA img {
@@ -576,8 +587,34 @@ body.dragging * {
     transition: transform 0.1s ease;
 }
 
-#projectsDiv .col-md-6:has(.card:hover) {
-    z-index: 11;
+#netscapeWindow:focus {
+    outline: none;
+}
+
+#netscapeWindow button:focus-visible {
+    outline: 2px dashed #ff00cc;
+    outline-offset: 1px;
+    /* lift the focused button above its neighbours so they can't cover the outline */
+    position: relative;
+    z-index: 1;
+}
+
+/* every other focusable thing (hero icons, links, etc.) gets the same pink dashed ring */
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+    outline: 3px dashed #ff00cc;
+    outline-offset: 4px;
+}
+
+.cardInner:focus-visible {
+    outline: 3px dashed #ff00cc;
+    outline-offset: 4px;
+}
+
+#projectsDiv .col-md-6:has(.card:hover),
+#projectsDiv .col-md-6:has(.cardInner:focus-visible) {
+    z-index: 13; /* above neighbouring cards' badges (z-index 12) so the focus outline is never covered */
     transform: scale(1.05);
 }
 

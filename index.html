@@ -133,7 +133,7 @@
         <div class="row" id="projectGallery"></div>
 
         <!-- netscape window -->
-        <div id="netscapeWindow">
+        <div id="netscapeWindow" role="dialog" aria-modal="true" aria-label="Project details" tabindex="-1">
           <div id="netscapeNotContent">
             <div id="netscapeTopBar">
               <img src="assets/img/favicon.png" alt="a snake, vidu widyalankara's favourite animal">
@@ -153,8 +153,8 @@
 
             <button id="backBtn" disabled onclick="backProject()"></button><button id="forwardBtn"
               onclick="forwardProject()"></button>
-            <a id="seeLiveLink" target="_blank"><button id="seeLiveBtn"></button></a><a id="githubLink"
-              target="_blank"><button id="githubBtn"></button></a><a id="devpostLink" target="_blank"><button
+            <a id="seeLiveLink" target="_blank" rel="noopener" tabindex="-1"><button id="seeLiveBtn"></button></a><a id="githubLink"
+              target="_blank" rel="noopener" tabindex="-1"><button id="githubBtn"></button></a><a id="devpostLink" target="_blank" rel="noopener" tabindex="-1"><button
                 id="devpostBtn"></button></a>
             <br>
 

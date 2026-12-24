@@ -194,7 +194,7 @@ function setup() {
     projectGallery.innerHTML += `
                                   <div class="col-md-6">
                                     <div class="card">
-                                      <div class="cardInner" onclick="openNetscape(${i})"
+                                      <div class="cardInner" role="button" tabindex="0" aria-label="Open project: ${project.title}" onclick="openNetscape(${i})"
                                         style="background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url(${project.cover});">
                                         <div>
                                           <h2>${project.title}</h2>
@@ -322,6 +322,12 @@ function setupSpeechBubble() {
 
 function openNetscape(index) {
 
+  // remember which card opened the window (not when navigating with back/forward)
+  const wasOpen = netscapeWindow.style.display === "flex"
+  if (!wasOpen) {
+    lastFocusedCard = document.activeElement && document.activeElement.classList.contains("cardInner") ? document.activeElement : null
+  }
+
   currentProjectIndex = index
 
   // if current project is last project, disable forward btn
@@ -395,6 +401,11 @@ function openNetscape(index) {
   netscapeWindow.style.display = "flex"
   lockPageScroll()
   netscapeContent.scrollTop = 0 // this goes after showing, otherwise it doesn't work 
+
+  // keyboard focus: move into the window when it opens, and don't lose it if the focused button just became disabled
+  if (!wasOpen || (document.activeElement && document.activeElement.disabled)) {
+    netscapeWindow.focus()
+  }
 }
 
 
@@ -412,7 +423,69 @@ function backProject() {
 function closeWindow() {
   netscapeWindow.style.display = "none"
   unlockPageScroll()
+  // hand focus back to the card that opened the window
+  if (lastFocusedCard) lastFocusedCard.focus()
 }
+
+// keyboard support
+let lastFocusedCard = null
+
+document.addEventListener("keydown", (e) => {
+  const windowOpen = netscapeWindow.style.display === "flex"
+
+  // Enter/Space on a focused project card opens it
+  const card = e.target.closest && e.target.closest(".cardInner")
+  if (card && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault()
+    card.click()
+    return
+  }
+
+  if (!windowOpen) return
+
+  if (e.key === "Escape") {
+    closeWindow()
+    return
+  }
+
+  // keep Tab inside the window while it's open
+  if (e.key === "Tab") {
+    const focusable = [...netscapeWindow.querySelectorAll('button:not([disabled]), a[href]:not([tabindex="-1"]), video[controls]')]
+      .filter((el) => el.offsetParent !== null)
+    if (focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === netscapeWindow)) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
+    return
+  }
+
+  // left/right arrows or a/d move through the project list
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.target.closest && e.target.closest("video, audio, input, textarea, select")) return
+  if ((e.key === "ArrowLeft" || e.key.toLowerCase() === "a") && currentProjectIndex > 0) {
+    backProject()
+  } else if ((e.key === "ArrowRight" || e.key.toLowerCase() === "d") && currentProjectIndex < projects.length - 1) {
+    forwardProject()
+  }
+})
+
+// the see live / github / devpost buttons sit inside <a> tags; on a keyboard press (click with detail 0)
+// open the link ourselves so only the button is a tab stop
+;[seeLiveBtn, githubBtn, devpostBtn].forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    if (e.detail === 0) {
+      e.preventDefault()
+      const link = btn.closest("a")
+      if (link && link.href) window.open(link.href, "_blank", "noopener")
+    }
+  })
+})
 
 
 // heart click function
