@@ -553,7 +553,7 @@ const projects = [
         <div class="col-12 col-lg-8" style="display:block; margin: auto;">
           <div style="display: flex; gap: 8px; align-items: stretch;">
             <div style="flex: 1.805 1 0; min-width: 0;">
-              <img style="width: 100%; height: 100%; object-fit: cover;" src="assets/img/projects/bp/bp_bunnies.png" alt="UWBlueprint team as bunnies. Photo courtesy of Vidu Widyalankara.">
+              <img style="width: 100%; height: 100%; object-fit: cover;" src="assets/img/projects/bp/bp_bunnies.webp" alt="UWBlueprint team as bunnies. Photo courtesy of Vidu Widyalankara.">
             </div>
             <div style="flex: 0.75 1 0; min-width: 0;">
               <img style="width: 100%; height: 100%; object-fit: cover;" src="assets/img/projects/bp/ballPit.webp" alt="UWBlueprint team hanging out in a ball pit. Photo courtesy of Vidu Widyalankara.">
