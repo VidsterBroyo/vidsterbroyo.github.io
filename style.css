@@ -462,6 +462,8 @@ a,
 
 #star1,
 #star2 {
+    /* above the cards, badges and heart (max 100), but still behind the Netscape window (z-index 1000) */
+    z-index: 500;
     cursor: url("assets/img/cursors/whiteGrab.webp") 0 0, grab;
 }
 
