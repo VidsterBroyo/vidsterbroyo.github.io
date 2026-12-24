@@ -28,6 +28,11 @@ let currentProjectIndex = 0;
 
 const backgrounds = [["assets/img/bgs/cobblestone.png", "100px"], ["assets/img/bgs/018prp.gif", "100px"], ["assets/img/bgs/pinkCloth.jpg", "100px"], ["assets/img/bgs/blueSea.jpg", "100px"], ["assets/img/bgs/greenWall.gif", "100px"], ["assets/img/bgs/flowers.avif", "260px"], ["assets/img/bgs/bricks.webp", "300px"], ["assets/img/bgs/purpleDiamond.gif", "200px"], ["assets/img/bgs/brown.gif", "100px"], ["assets/img/bgs/pinkWeird.gif", "100px"]]
 let bgIndex = 0
+// restore the background the visitor picked last time (localStorage can throw in some private modes)
+try {
+  const saved = parseInt(localStorage.getItem("bgIndex"), 10)
+  if (saved >= 0 && saved < backgrounds.length) bgIndex = saved
+} catch (e) {}
 
 
 document.addEventListener("visibilitychange", (event) => {
@@ -182,7 +187,8 @@ function setup() {
   setTimeout(() => {
     document.getElementById("loading").style.display = "none"
     document.getElementById("content").style.display = "block"
-    document.body.style.backgroundImage = "url('assets/img/bgs/cobblestone.png')"
+    document.body.style.backgroundImage = `url("${backgrounds[bgIndex][0]}")`
+    document.body.style.backgroundSize = backgrounds[bgIndex][1]
     document.body.style.cursor = "url('./assets/img/cursors/whiteCursor.svg') 0 0, auto"
     setupSpeechBubble()
   }, dialUpInterval * 5)
@@ -204,7 +210,7 @@ function setup() {
                                         </div>
                                       </div>
                                     </div>
-                                    ${project.badge ? `<img class="cardBadge" src="${project.badge}" alt="${project.badgeAlt || 'award badge'}">` : ''}
+                                    ${project.badge ? `<div class="cardBadge" style="--badge: url('${project.badge}')"><img src="${project.badge}" alt="${project.badgeAlt || 'award badge'}"></div>` : ''}
                                   </div>
                                 `
   )
@@ -371,7 +377,7 @@ function openNetscape(index) {
     seeLiveBtn.disabled = false
     seeLiveBtn.style.filter = "grayscale(0%)"
   } else {
-    seeLiveLink.href = ''
+    seeLiveLink.removeAttribute('href')
     seeLiveBtn.disabled = true
     seeLiveBtn.style.filter = "grayscale(100%)"
   }
@@ -381,7 +387,7 @@ function openNetscape(index) {
     githubBtn.disabled = false
     githubBtn.style.filter = "grayscale(0%)"
   } else {
-    githubLink.href = ''
+    githubLink.removeAttribute('href')
     githubBtn.disabled = true
     githubBtn.style.filter = "grayscale(100%)"
   }
@@ -391,7 +397,7 @@ function openNetscape(index) {
     devpostBtn.disabled = false
     devpostBtn.style.filter = "grayscale(0%)"
   } else {
-    devpostLink.href = ''
+    devpostLink.removeAttribute('href')
     devpostBtn.disabled = true
     devpostBtn.style.filter = "grayscale(100%)"
   }
@@ -495,6 +501,8 @@ function changeBG() {
 
   document.body.style.backgroundImage = `url("${backgrounds[bgIndex][0]}")`
   document.body.style.backgroundSize = backgrounds[bgIndex][1]
+
+  try { localStorage.setItem("bgIndex", bgIndex) } catch (e) {}
 }
 
 

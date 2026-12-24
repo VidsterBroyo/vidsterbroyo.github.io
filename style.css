@@ -667,9 +667,51 @@ video:focus-visible {
     top: -30px;
     right: -30px;
     z-index: 12;
-    max-width: 140px;
-    height: auto;
+    width: 140px;
     pointer-events: none;
+}
+
+.cardBadge img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* enchanted-item glint (like Minecraft): a purple tint plus a diagonal shine that sweeps across,
+   masked to the badge's own shape so it never spills outside it */
+.cardBadge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--badge) center / contain no-repeat;
+    mask: var(--badge) center / contain no-repeat;
+    background:
+        linear-gradient(115deg,
+            transparent 35%,
+            rgba(255, 255, 255, 0.85) 48%,
+            rgba(214, 160, 255, 0.9) 52%,
+            transparent 65%) 0 0 / 300% 100%,
+        rgba(140, 70, 255, 0.28);
+    mix-blend-mode: screen;
+    animation: badgeGlint 3.65s ease-in-out infinite;
+}
+
+@keyframes badgeGlint {
+    0% {
+        background-position: 130% 0, 0 0;
+    }
+
+    90.4%,
+    100% {
+        background-position: -30% 0, 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cardBadge::after {
+        animation: none;
+        background: rgba(140, 70, 255, 0.28);
+    }
 }
 
 @media screen and (max-width: 768px) {
@@ -871,6 +913,7 @@ video:focus-visible {
     flex: 1;
 
     overflow-y: auto;
+    user-select: text;
 }
 
 #netscapeContent h2 {
