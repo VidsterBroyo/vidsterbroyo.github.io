@@ -38,10 +38,10 @@ try {
 document.addEventListener("visibilitychange", (event) => {
   if (document.visibilityState != "visible") {
     document.title = "get back in here"
-    document.getElementById("favicon").href = "assets/img/angryFavicon.svg?v=2"
+    document.getElementById("favicon").href = "assets/img/favicons/angryFavicon.svg?v=2"
   } else {
     document.title = "Vidu Widyalankara"
-    document.getElementById("favicon").href = "assets/img/favicon.png?v=2"
+    document.getElementById("favicon").href = "assets/img/favicons/favicon.png?v=2"
   }
 });
 

@@ -90,7 +90,7 @@ a,
 
 /* track */
 ::-webkit-scrollbar-track {
-    background-image: url("assets/img/scrollTrack.jpg");
+    background-image: url("assets/img/ui/scrollTrack.jpg");
     background-size: 150px;
 }
 
@@ -116,11 +116,11 @@ a,
 }
 
 ::-webkit-scrollbar-button:vertical:decrement {
-    background-image: url("assets/img/up.png");
+    background-image: url("assets/img/ui/up.png");
 }
 
 ::-webkit-scrollbar-button:vertical:increment {
-    background-image: url("assets/img/down.png");
+    background-image: url("assets/img/ui/down.png");
 }
 
 
@@ -972,7 +972,7 @@ video:focus-visible {
     aspect-ratio: 459 / 225;
     height: auto;
     overflow: hidden;
-    background-image: url("assets/img/pixel-speech-bubble-sprite.png");
+    background-image: url("assets/img/speech-bubble/pixel-speech-bubble-sprite.png");
     background-repeat: no-repeat;
     background-size: 100% auto;
     background-position: 0 0;
