@@ -204,7 +204,7 @@ function setup() {
                                         </div>
                                       </div>
                                     </div>
-                                    ${project.badge ? `<img class="cardBadge" src="${project.badge}" alt="badge">` : ''}
+                                    ${project.badge ? `<img class="cardBadge" src="${project.badge}" alt="${project.badgeAlt || 'award badge'}">` : ''}
                                   </div>
                                 `
   )
@@ -436,6 +436,7 @@ const projects = [...document.querySelectorAll('#netscapeContent > article.proje
   github: el.dataset.github,
   devpost: el.dataset.devpost,
   badge: el.dataset.badge,
+  badgeAlt: el.dataset.badgeAlt,
   tech: el.dataset.tech.split('|'),
 }));
 
