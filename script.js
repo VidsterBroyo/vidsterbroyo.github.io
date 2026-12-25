@@ -499,6 +499,17 @@ function applyBackground() {
   style.backgroundPosition = wallpaper ? "center" : ""
 }
 
+// once the page has finished loading, quietly fetch every background (about 300KB in total) while the browser is idle,
+// so switching with the heart never waits on a download
+function preloadBackgrounds() {
+  backgrounds.forEach(([url]) => { new Image().src = url })
+}
+
+window.addEventListener("load", () => {
+  if ("requestIdleCallback" in window) requestIdleCallback(preloadBackgrounds, { timeout: 5000 })
+  else setTimeout(preloadBackgrounds, 2000)
+})
+
 // heart click function
 // shift+click goes backwards through the cycle
 function changeBG(e) {
