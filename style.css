@@ -154,6 +154,103 @@ a,
 
 
 
+/* CUSTOM SCROLLBARS (script.js builds a .winScroll for the page and one for the Netscape window on desktop pointer devices)
+   macOS Chrome never draws arrow buttons on a styled ::-webkit-scrollbar, so the page scrollbar is rebuilt from
+   plain elements: hide the native one and reserve its 25px so content isn't covered */
+html.customScroll {
+    scrollbar-width: none;
+}
+
+html.customScroll::-webkit-scrollbar {
+    display: none;
+}
+
+html.customScroll body {
+    padding-right: 25px;
+}
+
+.winScroll {
+    width: 25px;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: url("./assets/img/cursors/whitePointer.svg") 15 0, auto;
+}
+
+#winScroll {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100000;
+}
+
+/* sits over the right edge of the Netscape window, below the toolbar (script.js sets top) */
+#netscapeScroll {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+}
+
+html.customScroll #netscapeContent {
+    scrollbar-width: none;
+    padding-right: 45px; /* 20px normal padding + the 25px bar that sits over it */
+}
+
+html.customScroll #netscapeContent::-webkit-scrollbar {
+    display: none;
+}
+
+.winScroll[hidden] {
+    display: none;
+}
+
+.winScroll .wsBtn,
+.winScroll .wsThumb {
+    box-sizing: border-box;
+    background-color: #c0c0c0;
+    border: 2px solid;
+    border-color: white gray gray white;
+}
+
+.winScroll .wsBtn {
+    flex: 0 0 25px;
+    background-size: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.winScroll .wsBtn.up { background-image: url("assets/img/ui/up.png"); }
+.winScroll .wsBtn.down { background-image: url("assets/img/ui/down.png"); }
+
+.winScroll .wsBtn:hover,
+.winScroll .wsThumb:hover {
+    background-color: #a9a9a9;
+}
+
+.winScroll .wsBtn:active,
+.winScroll .wsThumb.dragging {
+    background-color: #8a8a8a;
+}
+
+.winScroll .wsTrack {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background-image: url("assets/img/ui/scrollTrack.jpg");
+    background-size: 150px;
+}
+
+.winScroll .wsThumb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30px;
+}
+
 #content {
     display: none;
 }

@@ -526,3 +526,132 @@ const projects = [...document.querySelectorAll('#netscapeContent > article.proje
   tech: el.dataset.tech.split('|'),
 }));
 
+
+
+// custom Win98 scrollbars with arrow buttons, for the page and for the Netscape window's content.
+// macOS Chrome won't draw arrows on a styled native scrollbar, so on desktop pointer devices the native bars are
+// hidden (see html.customScroll in style.css) and rebuilt here. touch devices keep their normal scrolling, and
+// wheel/keyboard scrolling is untouched since the real scrolling element still does all the scrolling
+;(function () {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+
+  const root = document.documentElement
+  root.classList.add("customScroll")
+
+  // el = the element that actually scrolls (the page scrolls via <html>), host = where the bar gets added
+  function makeScrollbar({ el, host, id, getY, setY, scrollTarget, onLayout }) {
+    const bar = document.createElement("div")
+    bar.className = "winScroll"
+    if (id) bar.id = id
+    bar.setAttribute("aria-hidden", "true")
+    bar.hidden = true
+    bar.innerHTML = '<div class="wsBtn up"></div><div class="wsTrack"><div class="wsThumb"></div></div><div class="wsBtn down"></div>'
+    host.appendChild(bar)
+
+    const [upBtn, track, downBtn] = bar.children
+    const thumb = track.firstElementChild
+
+    function update() {
+      if (onLayout) onLayout(bar)
+      const max = el.scrollHeight - el.clientHeight
+      bar.hidden = max <= 1 // nothing to scroll (also true while the element is hidden / dial-up is up)
+      if (bar.hidden) return
+      const trackH = track.clientHeight
+      const thumbH = Math.max(30, Math.round(trackH * el.clientHeight / el.scrollHeight))
+      thumb.style.height = thumbH + "px"
+      thumb.style.top = Math.round((getY() / max) * (trackH - thumbH)) + "px"
+    }
+
+    // arrow buttons: step on press, then keep scrolling while held
+    let holdTimer, holdInterval
+    function stopHold() {
+      clearTimeout(holdTimer)
+      clearInterval(holdInterval)
+    }
+    function startHold(dir) {
+      stopHold()
+      setY(getY() + dir * 40)
+      holdTimer = setTimeout(() => {
+        holdInterval = setInterval(() => setY(getY() + dir * 16), 16)
+      }, 350)
+    }
+    ;[[upBtn, -1], [downBtn, 1]].forEach(([btn, dir]) => {
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault()
+        btn.setPointerCapture(e.pointerId)
+        startHold(dir)
+      })
+      btn.addEventListener("pointerup", stopHold)
+      btn.addEventListener("pointercancel", stopHold)
+    })
+
+    // clicking the empty track pages up/down
+    track.addEventListener("pointerdown", (e) => {
+      if (e.target !== track) return
+      e.preventDefault()
+      const dir = e.clientY < thumb.getBoundingClientRect().top ? -1 : 1
+      setY(getY() + dir * el.clientHeight * 0.9)
+    })
+
+    // dragging the handle
+    let dragStartY, dragStartScroll
+    thumb.addEventListener("pointerdown", (e) => {
+      e.preventDefault()
+      thumb.setPointerCapture(e.pointerId)
+      thumb.classList.add("dragging")
+      dragStartY = e.clientY
+      dragStartScroll = getY()
+    })
+    thumb.addEventListener("pointermove", (e) => {
+      if (!thumb.classList.contains("dragging")) return
+      const range = track.clientHeight - thumb.offsetHeight
+      if (range <= 0) return
+      setY(dragStartScroll + ((e.clientY - dragStartY) / range) * (el.scrollHeight - el.clientHeight))
+    })
+    const endDrag = () => thumb.classList.remove("dragging")
+    thumb.addEventListener("pointerup", endDrag)
+    thumb.addEventListener("pointercancel", endDrag)
+
+    scrollTarget.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    window.addEventListener("load", update)
+    return update
+  }
+
+  // the page
+  const updatePage = makeScrollbar({
+    el: root,
+    host: document.body,
+    id: "winScroll",
+    getY: () => window.scrollY,
+    // jump without the page's smooth-scroll animation. {behavior: "instant"} throws in browsers that don't know that
+    // value (older Safari), so switch the CSS behavior off for the jump instead
+    setY: (top) => {
+      root.style.scrollBehavior = "auto"
+      window.scrollTo(0, top)
+      root.style.scrollBehavior = ""
+    },
+    scrollTarget: window,
+  })
+  new ResizeObserver(updatePage).observe(document.body)
+  updatePage()
+
+  // the Netscape window's content (the bar overlays its right edge, below the toolbar)
+  const nsContent = document.getElementById("netscapeContent")
+  if (nsContent) {
+    const updateNs = makeScrollbar({
+      el: nsContent,
+      host: netscapeWindow,
+      id: "netscapeScroll",
+      getY: () => nsContent.scrollTop,
+      setY: (top) => { nsContent.scrollTop = top },
+      scrollTarget: nsContent,
+      onLayout: (bar) => { bar.style.top = nsContent.offsetTop + "px" },
+    })
+    // its height changes when the window opens/resizes, when the shown project changes, and as images load
+    new ResizeObserver(updateNs).observe(nsContent)
+    new MutationObserver(updateNs).observe(nsContent, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "style", "class"] })
+    nsContent.addEventListener("load", updateNs, true)
+    updateNs()
+  }
+})()
