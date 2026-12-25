@@ -1167,6 +1167,11 @@ body.modalOpen #winScroll {
     flex: 1;
 
     overflow-y: auto;
+    /* vertical scrolling only: no sideways drag/bounce on touch screens (some rows have negative gutters that
+       poke a few px past the padding, which is what made iOS let you nudge the content sideways) */
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
     user-select: text;
 }
 
