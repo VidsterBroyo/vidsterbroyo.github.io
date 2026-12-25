@@ -164,6 +164,9 @@ document.fonts.ready.then(updateDescSeparators)
 
 function setup() {
 
+  // warm the remaining dial-up frames so they swap instantly instead of flickering
+  for (let i = 2; i <= 5; i++) new Image().src = `assets/img/dialUpGif/frame${i}.png`
+
   // dial up animation
   // fast dial-up when running locally (localhost or opened as a file), full speed on the live site
   const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
@@ -222,6 +225,12 @@ function setup() {
   setupModalScrollLock()
   setupNameAnimation()
 }
+
+// start as soon as the HTML is parsed, instead of waiting for every image/font/third-party script (body onload)
+// (this script is deferred, so it runs while readyState is "interactive", before DOMContentLoaded fires; the listener then
+// runs after the whole file has been evaluated, so the consts further down are initialised)
+if (document.readyState === "complete") setup()
+else document.addEventListener("DOMContentLoaded", setup)
 
 function setupNameAnimation() {
   const nameContainer = document.getElementById("nameContainer")
