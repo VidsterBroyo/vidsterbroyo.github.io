@@ -27,7 +27,7 @@ let animationPlaying = false;
 
 let currentProjectIndex = 0;
 
-const backgrounds = [["assets/img/bgs/cobblestone.png", "100px"], ["assets/img/bgs/018prp.gif", "100px"], ["assets/img/bgs/pinkCloth.jpg", "100px"], ["assets/img/bgs/blueSea.jpg", "100px"], ["assets/img/bgs/greenWall.gif", "100px"], ["assets/img/bgs/flowers.avif", "260px"], ["assets/img/bgs/bricks.webp", "300px"], ["assets/img/bgs/purpleDiamond.gif", "200px"], ["assets/img/bgs/brown.gif", "100px"], ["assets/img/bgs/pinkWeird.gif", "100px"]]
+const backgrounds = [["assets/img/bgs/cobblestone.png", "100px"], ["assets/img/bgs/018prp.gif", "100px"], ["assets/img/bgs/pinkCloth.jpg", "100px"], ["assets/img/bgs/blueSea.jpg", "100px"], ["assets/img/bgs/flowers.avif", "260px"], ["assets/img/bgs/bricks.webp", "300px"], ["assets/img/bgs/pinkWeird.gif", "100px"], ["assets/img/bgs/green.gif", "128px"], ["assets/img/bgs/hart.jpg", "65px"], ["assets/img/bgs/windows.jpg", "cover", "fixed"]]
 let bgIndex = 0
 // restore the background the visitor picked last time (localStorage can throw in some private modes)
 try {
@@ -191,8 +191,7 @@ function setup() {
   setTimeout(() => {
     document.getElementById("loading").style.display = "none"
     document.getElementById("content").style.display = "block"
-    document.body.style.backgroundImage = `url("${backgrounds[bgIndex][0]}")`
-    document.body.style.backgroundSize = backgrounds[bgIndex][1]
+    applyBackground()
     document.body.style.cursor = "url('./assets/img/cursors/whiteCursor.svg') 0 0, auto"
     setupSpeechBubble()
   }, dialUpInterval * 5)
@@ -487,13 +486,26 @@ document.addEventListener("keydown", (e) => {
 })
 
 
-// heart click function
-function changeBG() {
-  bgIndex += 1
-  bgIndex = bgIndex % backgrounds.length;
+// paints the current background; "fixed" entries are full-photo wallpapers (one copy, centred, no repeat),
+// the rest are repeating tiles that use the page's default offset
+function applyBackground() {
+  const [url, size, attachment] = backgrounds[bgIndex]
+  const wallpaper = attachment === "fixed"
+  const style = document.body.style
+  style.backgroundImage = `url("${url}")`
+  style.backgroundSize = size
+  style.backgroundAttachment = attachment || "scroll"
+  style.backgroundRepeat = wallpaper ? "no-repeat" : ""
+  style.backgroundPosition = wallpaper ? "center" : ""
+}
 
-  document.body.style.backgroundImage = `url("${backgrounds[bgIndex][0]}")`
-  document.body.style.backgroundSize = backgrounds[bgIndex][1]
+// heart click function
+// shift+click goes backwards through the cycle
+function changeBG(e) {
+  const step = e && e.shiftKey ? -1 : 1
+  bgIndex = (bgIndex + step + backgrounds.length) % backgrounds.length
+
+  applyBackground()
 
   try { localStorage.setItem("bgIndex", bgIndex) } catch (e) {}
 }
