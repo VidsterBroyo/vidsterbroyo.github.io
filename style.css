@@ -1045,8 +1045,13 @@ video:focus-visible {
     margin: 0px 0px 0px 10px;
     font-family: "windows95";
     font-size: 20px;
-    overflow-x: hidden;
+    overflow-x: auto; /* swipe / trackpad / shift+wheel scrolls it when the list is too long; bar hidden */
     white-space: nowrap;
+    scrollbar-width: none;
+}
+
+#techUsed::-webkit-scrollbar {
+    display: none;
 }
 
 #techUsed span {
