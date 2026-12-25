@@ -27,13 +27,20 @@ let animationPlaying = false;
 
 let currentProjectIndex = 0;
 
-const backgrounds = [["assets/img/bgs/cobblestone.png", "100px"], ["assets/img/bgs/018prp.gif", "100px"], ["assets/img/bgs/pinkCloth.jpg", "100px"], ["assets/img/bgs/blueSea.jpg", "100px"], ["assets/img/bgs/flowers.avif", "260px"], ["assets/img/bgs/bricks.webp", "300px"], ["assets/img/bgs/pinkWeird.gif", "100px"], ["assets/img/bgs/green.gif", "128px"], ["assets/img/bgs/hart.jpg", "65px"], ["assets/img/bgs/windows.jpg", "cover", "fixed"]]
+const backgrounds = [["assets/img/bgs/cobblestone.png", "100px"], ["assets/img/bgs/018prp.gif", "100px"], ["assets/img/bgs/pinkCloth.jpg", "100px"], ["assets/img/bgs/blueSea.jpg", "100px"], ["assets/img/bgs/flowers.avif", "260px"], ["assets/img/bgs/bricks.webp", "300px"], ["assets/img/bgs/pinkWeird.gif", "100px"], ["assets/img/bgs/green.gif", "128px"], ["assets/img/bgs/hart.jpg", "65px"], ["assets/img/bgs/windows.jpg", "cover", "fixed", "desktopOnly"]]
 let bgIndex = 0
+
+// phones: tile patterns are drawn at half size (they were being enlarged 2-3x by the high-density screen and looked blurry),
+// and the big photo wallpaper is skipped
+const mobileQuery = window.matchMedia("(max-width: 650px)")
+const MOBILE_TILE_SCALE = 0.5
+const backgroundAllowed = (i) => !(backgrounds[i][3] === "desktopOnly" && mobileQuery.matches)
 // restore the background the visitor picked last time (localStorage can throw in some private modes)
 try {
   const saved = parseInt(localStorage.getItem("bgIndex"), 10)
   if (saved >= 0 && saved < backgrounds.length) bgIndex = saved
 } catch (e) {}
+if (!backgroundAllowed(bgIndex)) bgIndex = 0
 
 
 document.addEventListener("visibilitychange", (event) => {
@@ -493,7 +500,7 @@ function applyBackground() {
   const wallpaper = attachment === "fixed"
   const style = document.body.style
   style.backgroundImage = `url("${url}")`
-  style.backgroundSize = size
+  style.backgroundSize = mobileQuery.matches && /px$/.test(size) ? `${parseFloat(size) * MOBILE_TILE_SCALE}px` : size
   style.backgroundAttachment = attachment || "scroll"
   style.backgroundRepeat = wallpaper ? "no-repeat" : ""
   style.backgroundPosition = wallpaper ? "center" : ""
@@ -502,7 +509,7 @@ function applyBackground() {
 // once the page has finished loading, quietly fetch every background (about 300KB in total) while the browser is idle,
 // so switching with the heart never waits on a download
 function preloadBackgrounds() {
-  backgrounds.forEach(([url]) => { new Image().src = url })
+  backgrounds.forEach(([url], i) => { if (backgroundAllowed(i)) new Image().src = url })
 }
 
 window.addEventListener("load", () => {
@@ -510,11 +517,21 @@ window.addEventListener("load", () => {
   else setTimeout(preloadBackgrounds, 2000)
 })
 
+function onBreakpointChange() {
+  if (!backgroundAllowed(bgIndex)) bgIndex = 0
+  if (document.getElementById("content").style.display === "block") applyBackground()
+}
+// older Safari only has the deprecated addListener
+if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", onBreakpointChange)
+else mobileQuery.addListener(onBreakpointChange)
+
 // heart click function
 // shift+click goes backwards through the cycle
 function changeBG(e) {
   const step = e && e.shiftKey ? -1 : 1
-  bgIndex = (bgIndex + step + backgrounds.length) % backgrounds.length
+  do {
+    bgIndex = (bgIndex + step + backgrounds.length) % backgrounds.length
+  } while (!backgroundAllowed(bgIndex))
 
   applyBackground()
 
