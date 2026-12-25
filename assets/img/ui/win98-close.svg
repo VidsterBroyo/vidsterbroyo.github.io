@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="14" viewBox="0 0 16 14" shape-rendering="crispEdges">
+<rect width="16" height="14" fill="#bfbfbf"/>
+<rect width="16" height="2" fill="#dbdbdb"/><rect width="2" height="14" fill="#dbdbdb"/>
+<rect y="12" width="16" height="2" fill="#808080"/><rect x="14" width="2" height="14" fill="#808080"/>
+<rect width="16" height="1" fill="#fff"/><rect width="1" height="14" fill="#fff"/>
+<rect y="13" width="16" height="1" fill="#000"/><rect x="15" width="1" height="14" fill="#000"/>
+<path d="M4 3H6V4H7V5H9V4H10V3H12V4H11V5H10V6H9V7H10V8H11V9H12V10H10V9H9V8H7V9H6V10H4V9H5V8H6V7H7V6H6V5H5V4H4V3Z" fill-rule="evenodd" fill="#000"/>
+</svg>

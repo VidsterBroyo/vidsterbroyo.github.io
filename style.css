@@ -18,6 +18,18 @@
 }
 
 @font-face {
+    font-family: 'MS Sans Serif';
+    src: url('./assets/fonts/msSansSerif.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MS Sans Serif Bold';
+    src: url('./assets/fonts/msSansSerifBold.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'retrobyte';
     src: url('./assets/fonts/retroByte.ttf') format('truetype');
 }
@@ -534,6 +546,20 @@ body.dragging * {
     margin: auto;
 }
 
+/* wider horizontal gap between the two columns of tiles (also narrows each tile, so they read a bit more square);
+   only when the tiles sit side by side, phones keep the default gap */
+@media screen and (min-width: 768px) {
+    #projectsDiv {
+        --tile-gap: 2.5rem;
+        /* side margins are set separately from the gap between columns (4rem each side) */
+        width: calc(100% - 8rem);
+    }
+
+    #projectGallery {
+        --bs-gutter-x: var(--tile-gap);
+    }
+}
+
 #projectsTitle {
     display: block;
     margin: auto;
@@ -611,7 +637,7 @@ video:focus-visible {
 
 .cardInner:focus-visible {
     outline: 3px dashed #ff00cc;
-    outline-offset: 4px;
+    outline-offset: -8px; /* drawn inside the photo so the window frame doesn't hide it */
 }
 
 #projectsDiv .col-md-6:has(.card:hover),
@@ -620,22 +646,86 @@ video:focus-visible {
     transform: scale(1.05);
 }
 
+/* each tile is a little Windows 98 window, built from the Windows 98 Design System in Figma.
+   everything is sized in --u so the whole window scales together (1 = true 98 pixels, 2 = double size) */
 .card {
+    --u: 2px;
     border: none;
-    background-color: transparent;
+    background-color: #bfbfbf;
+    /* the cover photo (set inline per card) fills the whole window, including behind the frame padding */
+    background-position: center;
+    background-size: cover;
     margin-bottom: 20px;
-    height: 350px;
+    height: 420px;
     position: relative;
+    padding: calc(3 * var(--u));
+    display: flex;
+    flex-direction: column;
+    /* raised window edge: light #dbdbdb + white top-left, black + #808080 bottom-right */
+    box-shadow:
+        inset calc(-1 * var(--u)) calc(-1 * var(--u)) 0 #000,
+        inset var(--u) var(--u) 0 #dbdbdb,
+        inset calc(-2 * var(--u)) calc(-2 * var(--u)) 0 #808080,
+        inset calc(2 * var(--u)) calc(2 * var(--u)) 0 #fff;
 }
+
+.cardTitleBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    height: calc(18 * var(--u));
+    margin-bottom: 0; /* photo sits directly under the title bar, no gray strip between them */
+    padding: 0 calc(2 * var(--u)) 0 calc(4 * var(--u));
+    /* navy on the left fading to light blue on the right */
+    background: linear-gradient(90deg, #00007b, #1085d2);
+    color: #fff;
+    /* MS Sans Serif at 10px (Figma uses 11 bold), scaled by --u; pixel font so no smoothing */
+    font-family: 'MS Sans Serif', 'windows95', Tahoma, sans-serif;
+    font-size: calc(10 * var(--u));
+    font-weight: normal; /* the bold face is its own font file, don't let the browser fake-bold it */
+    letter-spacing: var(--u); /* regular glyphs are narrower than bold and the smear eats a pixel, so open it back up */
+    line-height: 1;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+    text-shadow: calc(var(--u) / 2) 0 0 currentColor; /* regular weight + half a unit of smear = semi-bold, between regular and bold */
+    cursor: url("./assets/img/cursors/whitePointer.svg") 15 0, auto;
+}
+
+.cardTitleBar span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* minimize + maximize touch each other, close sits 2px away (same as the Figma window title) */
+.cardTitleBar div {
+    display: flex;
+    margin-left: calc(4 * var(--u));
+    flex: 0 0 auto;
+}
+
+.cardTitleBar i {
+    display: block;
+    width: calc(16 * var(--u));
+    height: calc(14 * var(--u));
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+.cardTitleBar i:nth-child(1) { background-image: url("assets/img/ui/win98-min.svg"); }
+.cardTitleBar i:nth-child(2) { background-image: url("assets/img/ui/win98-max.svg"); }
+.cardTitleBar i:nth-child(3) { background-image: url("assets/img/ui/win98-close.svg"); margin-left: calc(2 * var(--u)); }
 
 .cardInner {
     position: relative;
     width: 100%;
-    height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
     color: white;
     font-family: 'Lexend';
-    background-position: center;
-    background-size: cover;
     display: flex;
     justify-content: center;
     align-items: center;

@@ -199,9 +199,12 @@ function setup() {
   projects.forEach((project, i) =>
     projectGallery.innerHTML += `
                                   <div class="col-md-6">
-                                    <div class="card">
-                                      <div class="cardInner" role="button" tabindex="0" aria-label="Open project: ${project.title}" onclick="openNetscape(${i})"
-                                        style="background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url(${project.cover});">
+                                    <div class="card" style="background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url(${project.cover});">
+                                      <div class="cardTitleBar" aria-hidden="true" onclick="openNetscape(${i})">
+                                        <span>${project.windowTitle}</span>
+                                        <div><i></i><i></i><i></i></div>
+                                      </div>
+                                      <div class="cardInner" role="button" tabindex="0" aria-label="Open project: ${project.title}" onclick="openNetscape(${i})">
                                         <div>
                                           <h2>${project.title}</h2>
                                           <p>
@@ -363,7 +366,8 @@ function openNetscape(index) {
 
   // set the content and address
   projects.forEach((p, i) => { p.el.hidden = i !== index })
-  netscapeLocation.innerHTML = projects[index].location
+  // the address bar is commented out in index.html right now, so only fill it in if it exists
+  if (netscapeLocation) netscapeLocation.innerHTML = projects[index].location
 
   techUsed.innerHTML = ""
   projects[index].tech.forEach((name) => {
@@ -511,6 +515,7 @@ function changeBG() {
 const projects = [...document.querySelectorAll('#netscapeContent > article.project')].map((el) => ({
   el,
   title: el.dataset.title,
+  windowTitle: el.dataset.window || el.dataset.title,
   cover: el.dataset.cover,
   location: el.dataset.location,
   liveSite: el.dataset.live,
