@@ -647,7 +647,7 @@ body.dragging * {
    only when the tiles sit side by side, phones keep the default gap */
 @media screen and (min-width: 768px) {
     #projectsDiv {
-        --tile-gap: 2.5rem;
+        --tile-gap: 3.5rem;
         /* side margins are set separately from the gap between columns (4rem each side) */
         width: calc(100% - 8rem);
     }
@@ -740,7 +740,6 @@ video:focus-visible {
 #projectsDiv .col-md-6:has(.card:hover),
 #projectsDiv .col-md-6:has(.cardInner:focus-visible) {
     z-index: 13; /* above neighbouring cards' badges (z-index 12) so the focus outline is never covered */
-    transform: scale(1.05);
 }
 
 /* each tile is a little Windows 98 window, built from the Windows 98 Design System in Figma.
@@ -752,7 +751,7 @@ video:focus-visible {
     /* the cover photo (set inline per card) fills the whole window, including behind the frame padding */
     background-position: center;
     background-size: cover;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
     height: 420px;
     position: relative;
     padding: calc(3 * var(--u));
@@ -774,9 +773,9 @@ video:focus-visible {
     height: calc(18 * var(--u));
     margin-bottom: 0; /* photo sits directly under the title bar, no gray strip between them */
     padding: 0 calc(2 * var(--u)) 0 calc(4 * var(--u));
-    /* navy on the left fading to light blue on the right */
-    background: linear-gradient(90deg, #00007b, #1085d2);
-    color: #fff;
+    /* inactive window: gray gradient + dim text (Window Title Inactive in the Figma); turns blue on hover */
+    background: linear-gradient(90deg, #7b7b7b, #adadad);
+    color: #bfbfbf;
     /* MS Sans Serif at 10px (Figma uses 11 bold), scaled by --u; pixel font so no smoothing */
     font-family: 'MS Sans Serif', 'windows95', Tahoma, sans-serif;
     font-size: calc(10 * var(--u));
@@ -812,9 +811,34 @@ video:focus-visible {
     image-rendering: pixelated;
 }
 
-.cardTitleBar i:nth-child(1) { background-image: url("assets/img/ui/win98-min.svg"); }
-.cardTitleBar i:nth-child(2) { background-image: url("assets/img/ui/win98-max.svg"); }
-.cardTitleBar i:nth-child(3) { background-image: url("assets/img/ui/win98-close.svg"); margin-left: calc(2 * var(--u)); }
+.cardTitleBar i:nth-child(1) { background-image: url("assets/img/ui/win98-min-inactive.svg"); }
+.cardTitleBar i:nth-child(2) { background-image: url("assets/img/ui/win98-max-inactive.svg"); }
+.cardTitleBar i:nth-child(3) { background-image: url("assets/img/ui/win98-close-inactive.svg"); margin-left: calc(2 * var(--u)); }
+
+/* hover / keyboard focus = the window becomes the active one: navy-to-light-blue bar, white text, black button glyphs,
+   plus a hard drop shadow instead of the old grow-on-hover */
+.card:hover,
+.card:has(.cardInner:focus-visible) {
+    box-shadow:
+        inset calc(-1 * var(--u)) calc(-1 * var(--u)) 0 #000,
+        inset var(--u) var(--u) 0 #dbdbdb,
+        inset calc(-2 * var(--u)) calc(-2 * var(--u)) 0 #808080,
+        inset calc(2 * var(--u)) calc(2 * var(--u)) 0 #fff,
+        calc(2 * var(--u)) calc(2 * var(--u)) 0 #000;
+}
+
+.card:hover .cardTitleBar,
+.card:has(.cardInner:focus-visible) .cardTitleBar {
+    background: linear-gradient(90deg, #00007b, #1085d2);
+    color: #fff;
+}
+
+.card:hover .cardTitleBar i:nth-child(1),
+.card:has(.cardInner:focus-visible) .cardTitleBar i:nth-child(1) { background-image: url("assets/img/ui/win98-min.svg"); }
+.card:hover .cardTitleBar i:nth-child(2),
+.card:has(.cardInner:focus-visible) .cardTitleBar i:nth-child(2) { background-image: url("assets/img/ui/win98-max.svg"); }
+.card:hover .cardTitleBar i:nth-child(3),
+.card:has(.cardInner:focus-visible) .cardTitleBar i:nth-child(3) { background-image: url("assets/img/ui/win98-close.svg"); }
 
 .cardInner {
     position: relative;
