@@ -517,6 +517,16 @@ html.customScroll #netscapeContent::-webkit-scrollbar {
     height: 74px;
 }
 
+/* the octocat has empty space inside its artwork, so it gets a few extra px to read as the same size as the other icons */
+#heroLinks a#githubA img {
+    height: 70px;
+}
+
+/* github and the globe sit 2px closer together than the other icons */
+#heroLinks a#githubA {
+    margin-right: 13px;
+}
+
 #heroLinks a:hover img {
     filter: brightness(0.75);
 }
@@ -541,6 +551,14 @@ html.customScroll #netscapeContent::-webkit-scrollbar {
 
     #heroLinks a#emailA img {
         height: 60px;
+    }
+
+    #heroLinks a#githubA img {
+        height: 57px;
+    }
+
+    #heroLinks a#githubA {
+        margin-right: 8px;
     }
 }
 
