@@ -230,10 +230,20 @@ function setupNameAnimation() {
 
 function setupModalScrollLock() {
   function preventScrollOutsideContent(e) {
-    if (!netscapeContent.contains(e.target)) {
+    // the content area and the (horizontally scrollable) tech list are allowed to scroll
+    if (!netscapeContent.contains(e.target) && !techUsed.contains(e.target)) {
       e.preventDefault()
     }
   }
+
+  // a regular mouse wheel only scrolls vertically, so turn it into sideways scrolling over the tech list
+  techUsed.addEventListener("wheel", (e) => {
+    if (techUsed.scrollWidth <= techUsed.clientWidth) return
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault()
+      techUsed.scrollLeft += e.deltaY
+    }
+  }, { passive: false })
 
   netscapeWindow.addEventListener("wheel", preventScrollOutsideContent, { passive: false })
   netscapeWindow.addEventListener("touchmove", preventScrollOutsideContent, { passive: false })
