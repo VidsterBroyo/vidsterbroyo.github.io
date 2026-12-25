@@ -9,6 +9,7 @@ const projectGallery = document.getElementById("projectGallery")
 const netscapeWindow = document.getElementById("netscapeWindow")
 const netscapeContent = document.getElementById("netscapeContent")
 const netscapeLocation = document.getElementById("netscapeLocation")
+const netscapeTitle = document.getElementById("netscapeTitle")
 
 const backBtn = document.getElementById("backBtn")
 const forwardBtn = document.getElementById("forwardBtn")
@@ -369,6 +370,7 @@ function openNetscape(index) {
   // the address bar is commented out in index.html right now, so only fill it in if it exists
   if (netscapeLocation) netscapeLocation.innerHTML = projects[index].location
 
+  netscapeTitle.textContent = projects[index].windowTitle // same filename as the tile's title bar
   techUsed.innerHTML = ""
   projects[index].tech.forEach((name) => {
     techUsed.innerHTML += `<span>${name[0]}</span>${name.slice(1)}&nbsp;&nbsp;&nbsp;&nbsp;`

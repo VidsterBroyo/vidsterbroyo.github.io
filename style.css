@@ -189,8 +189,8 @@ html.customScroll body {
 /* sits over the right edge of the Netscape window, below the toolbar (script.js sets top) */
 #netscapeScroll {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    right: calc(3 * var(--u)); /* inside the window frame */
+    bottom: calc(3 * var(--u));
     z-index: 2;
 }
 
@@ -926,6 +926,15 @@ video:focus-visible {
     display: none;
     flex-direction: column;
     overflow: hidden;
+
+    /* Windows 98 frame, same bevel + padding + scale as the project tiles */
+    --u: 2px;
+    padding: calc(3 * var(--u));
+    box-shadow:
+        inset calc(-1 * var(--u)) calc(-1 * var(--u)) 0 #000,
+        inset var(--u) var(--u) 0 #dbdbdb,
+        inset calc(-2 * var(--u)) calc(-2 * var(--u)) 0 #808080,
+        inset calc(2 * var(--u)) calc(2 * var(--u)) 0 #fff;
 }
 
 
@@ -951,65 +960,67 @@ video:focus-visible {
         width: 95vw;
     }
 
-    #netscapeTopBar span {
-        display: none;
-    }
 }
 
 
+/* title bar: same look as the project tile title bars (Windows 98 Design System in Figma) */
 #netscapeTopBar {
+    display: flex;
+    align-items: center;
     width: 100%;
-    background-color: #000080;
-    /* background-image: linear-gradient(to right, #00007B, #1085D2); */
-    font-family: "DOSVGA", ui-monospace, monospace;
-    color: white;
-    height: 30px;
-    line-height: 30px;
+    height: calc(18 * var(--u));
+    padding: 0 calc(2 * var(--u)) 0 calc(4 * var(--u)); /* same left inset as the tile title bars */
+    background: linear-gradient(90deg, #00007b, #1085d2);
+    color: #fff;
+    font-family: 'MS Sans Serif', 'windows95', Tahoma, sans-serif;
+    font-size: calc(9 * var(--u));
+    font-weight: normal;
+    letter-spacing: var(--u);
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+    text-shadow: calc(var(--u) / 2) 0 0 currentColor; /* regular weight + a half-unit smear = semi-bold, same as the tiles */
 }
 
 #netscapeTopBar img {
-    height: 70%;
-    margin-left: 4px;
-    margin-top: 2px;
-    margin-right: 6px;
+    height: calc(14 * var(--u));
+    margin: 0 calc(3 * var(--u)) 0 calc(2 * var(--u));
 }
 
+/* minimize + maximize touch, close sits 2 units away (same as the tiles) */
 #netscapeTopBar div {
-    position: absolute;
-    right: 2px;
-    top: 0px;
-    margin-right: 3px;
-    margin-top: 4px;
+    display: flex;
+    margin-left: auto;
+    flex: 0 0 auto;
 }
 
-
-
-/* button image size: 48x42 */
 #netscapeTopBar div button {
-    width: 26px;
-    height: 23px;
-
-    margin: 0px;
-
-    background-color: #c0c0c0;
+    width: calc(16 * var(--u));
+    height: calc(14 * var(--u));
+    margin: 0;
+    background-color: transparent;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
 }
 
 #netscapeTopBar div button:nth-of-type(1) {
-    background-image: url("assets/img/netscapeWindow/min.png");
+    background-image: url("assets/img/ui/win98-min.svg");
 }
 
 #netscapeTopBar div button:nth-of-type(2) {
-    background-image: url("assets/img/netscapeWindow/max.png");
+    background-image: url("assets/img/ui/win98-max.svg");
 }
 
 #netscapeTopBar div button:nth-of-type(3) {
-    margin-left: 4px;
-    background-image: url("assets/img/netscapeWindow/close.png");
+    margin-left: calc(2 * var(--u));
+    background-image: url("assets/img/ui/win98-close.svg");
 }
 
 #techUsed {
     margin: 0px 0px 0px 10px;
     font-family: "windows95";
+    font-size: 20px;
     overflow-x: hidden;
     white-space: nowrap;
 }
@@ -1107,7 +1118,7 @@ video:focus-visible {
 
 #netscapeContent h2 {
     font-weight: bold;
-    font-size: 30px;
+    font-size: 36px;
     text-align: center;
     margin-bottom: 19px;
 }
