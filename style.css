@@ -934,6 +934,18 @@ video:focus-visible {
 }
 
 
+/* while the window is open, an invisible full-screen layer swallows hovers/clicks so nothing behind it can be used */
+body.modalOpen::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999; /* just under #netscapeWindow (1000) */
+}
+
+body.modalOpen #winScroll {
+    pointer-events: none;
+}
+
 #netscapeWindow {
     height: 90vh;
     width: 90vw;
@@ -1040,6 +1052,19 @@ video:focus-visible {
     margin-left: calc(2 * var(--u));
     background-image: url("assets/img/ui/win98-close.svg");
 }
+
+/* Win98 feel: hover lightens the button face a touch, pressing it swaps to the sunken bevel with the glyph nudged 1px */
+#netscapeWindow #netscapeTopBar div button:not(:disabled):hover {
+    filter: brightness(1.12);
+}
+
+#netscapeWindow #netscapeTopBar div button:not(:disabled):active {
+    filter: none;
+}
+
+#netscapeWindow #netscapeTopBar div button:nth-of-type(1):not(:disabled):active { background-image: url("assets/img/ui/win98-min-pressed.svg"); }
+#netscapeWindow #netscapeTopBar div button:nth-of-type(2):not(:disabled):active { background-image: url("assets/img/ui/win98-max-pressed.svg"); }
+#netscapeWindow #netscapeTopBar div button:nth-of-type(3):not(:disabled):active { background-image: url("assets/img/ui/win98-close-pressed.svg"); }
 
 #techUsed {
     margin: 0px 0px 0px 10px;
@@ -1150,6 +1175,38 @@ video:focus-visible {
     font-size: 36px;
     text-align: center;
     margin-bottom: 19px;
+}
+
+/* extra side padding on the text blocks only (lists, headings, paragraphs); photos and captions keep the full width */
+#netscapeContent {
+    --text-inset: 10%; /* percentage of the content width, on each side */
+}
+
+#netscapeContent article > ul,
+#netscapeContent article > h2,
+#netscapeContent article > h4,
+#netscapeContent article > p:not(.caption) {
+    padding-left: var(--text-inset);
+    padding-right: var(--text-inset);
+}
+
+/* lists keep their 2rem bullet indent on top of the inset */
+#netscapeContent article > ul {
+    padding-left: calc(var(--text-inset) + 2rem);
+}
+
+/* phones: body text 15% smaller (20px -> 17px) */
+@media screen and (max-width: 650px) {
+    #netscapeContent {
+        font-size: 17px;
+        --text-inset: 0%; /* no extra side padding on phones */
+        padding-left: 10px;
+        padding-right: 10px; /* was 20px; the window's own gutters were eating a lot of the narrow width */
+    }
+
+    #netscapeContent article > ul {
+        padding-left: 1.5rem; /* bullet indent, slightly tighter than the 2rem default */
+    }
 }
 
 #netscapeContent li {

@@ -221,40 +221,6 @@ function setup() {
 
   setupModalScrollLock()
   setupNameAnimation()
-  setupResumeDownload()
-}
-
-function setupResumeDownload() {
-  const resumeLink = document.getElementById("resumeA")
-  resumeLink.addEventListener("click", (e) => {
-    // fetch() doesn't work on file:// — let the native link handle it
-    if (window.location.protocol === "file:") return
-
-    e.preventDefault()
-    downloadFile(resumeLink.href, "Vidu_Widyalankara_Resume.pdf")
-  })
-}
-
-function downloadFile(url, filename) {
-  fetch(url)
-    .then((res) => {
-      if (!res.ok) throw new Error("fetch failed")
-      return res.blob()
-    })
-    .then((blob) => {
-      const blobUrl = URL.createObjectURL(blob)
-      const a = document.createElement("a")
-      a.href = blobUrl
-      a.download = filename
-      a.click()
-      URL.revokeObjectURL(blobUrl)
-    })
-    .catch(() => {
-      const a = document.createElement("a")
-      a.href = url
-      a.download = filename
-      a.click()
-    })
 }
 
 function setupNameAnimation() {
@@ -276,11 +242,13 @@ function setupModalScrollLock() {
 function lockPageScroll() {
   document.documentElement.style.overflow = "hidden"
   document.body.style.overflow = "hidden"
+  document.body.classList.add("modalOpen")
 }
 
 function unlockPageScroll() {
   document.documentElement.style.overflow = ""
   document.body.style.overflow = ""
+  document.body.classList.remove("modalOpen")
 }
 
 function setupSpeechBubble() {
